@@ -16,6 +16,7 @@
       ansible.builtin.git:
         repo: 'https://github.com/Crayjones/F26-devops-final.git'
         dest: ~/url-shortener
+        force: yes
     
     - name: Build Docker Contrainer
       ansible.builtin.command: 
