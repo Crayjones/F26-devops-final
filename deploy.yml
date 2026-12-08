@@ -1,0 +1,28 @@
+---
+- name: deploy url-shortener
+  hosts: server
+  remote_user: root
+
+  roles:
+    - role: geerlingguy.docker
+
+  tasks:
+    - name: Install git
+      ansible.builtin.apt:
+        name: git
+        state: present
+    
+    - name: Git Clone
+      ansible.builtin.git:
+        repo: 'https://github.com/Crayjones/F26-devops-final.git'
+        dest: ~/url-shortener
+    
+    - name: Build Docker Contrainer
+      ansible.builtin.command: 
+        cmd: docker build -t url-shortener .
+        chdir: ~/url-shortener
+    
+    - name: Run Docker Contrainer
+      ansible.builtin.command:         
+        cmd: docker run -d -p 3000:3000 url-shortener
+        chdir: ~/url-shortener
