@@ -90,4 +90,4 @@ curl -i -X POST http://localhost:3000/api/shorten \
 
 ## AI usage
 
-AI was used for bug testing and general queries on different technologies.
+Google Search AI was used for bug testing and general queries on different technologies.
